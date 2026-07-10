@@ -188,7 +188,13 @@
   .m-menu a .mono{color:var(--brass-soft);}
   /* hero */
   .hero{min-height:100svh; display:flex; flex-direction:column; justify-content:center; overflow:hidden; padding:120px 0 90px;}
-  #sea{position:absolute; inset:0; z-index:0;}
+  #sea{position:absolute; top:0; left:0; width:100%; height:100%; display:block; z-index:0;}
+  .hero.no-sea{background:
+    radial-gradient(1200px 620px at 20% 0%, rgba(61,138,134,.15), transparent 60%),
+    radial-gradient(1000px 640px at 85% 100%, rgba(185,133,47,.13), transparent 62%),
+    linear-gradient(180deg,#081521 0%,#060f1a 100%);}
+  .sea-fallback{position:absolute; top:0; left:0; width:100%; height:100%; z-index:0; opacity:.55; pointer-events:none;}
+  .sea-fallback svg{width:100%; height:100%; display:block;}
   .hero .veil{position:absolute; inset:0; z-index:1; background:
     radial-gradient(1100px 520px at 18% 8%, rgba(61,138,134,.14), transparent 60%),
     radial-gradient(900px 520px at 88% 88%, rgba(185,133,47,.14), transparent 60%),
@@ -777,66 +783,95 @@
   /* ---------- THREE.JS SEA ---------- */
   (function(){
     var canvas=document.getElementById('sea');
-    if(!canvas||typeof THREE==='undefined') return;
+    var hero=document.getElementById('top');
+    if(!canvas||!hero) return;
+
+    function fallback(){
+      if(canvas.parentNode) canvas.parentNode.removeChild(canvas);
+      hero.classList.add('no-sea');
+      if(!hero.querySelector('.sea-fallback')){
+        var d=document.createElement('div');
+        d.className='sea-fallback'; d.setAttribute('aria-hidden','true');
+        d.innerHTML='<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#3d8a86" stroke-width="1" opacity="0.5"><path d="M-20 360 C 240 320 420 400 660 360 S 1120 320 1240 350"/><path d="M-20 420 C 240 384 440 452 680 416 S 1120 380 1240 410"/><path d="M-20 480 C 260 448 460 508 700 476 S 1120 448 1240 474"/><path d="M-20 540 C 260 512 460 566 700 536 S 1120 512 1240 536"/></g><g fill="#d09c46" opacity="0.55"><circle cx="240" cy="356" r="2"/><circle cx="660" cy="360" r="2"/><circle cx="960" cy="342" r="2"/><circle cx="440" cy="446" r="2"/><circle cx="820" cy="430" r="2"/></g></svg>';
+        hero.insertBefore(d, hero.firstChild);
+      }
+    }
+
+    var coarse=window.matchMedia('(pointer:coarse)').matches;
+    var small=window.matchMedia('(max-width:960px)').matches;
+    var lowMem=(navigator.deviceMemory && navigator.deviceMemory<4);
+    if(typeof THREE==='undefined' || reduced || coarse || small || lowMem){ fallback(); return; }
+
     var renderer;
-    try{ renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true}); }
-    catch(e){ canvas.remove(); return; }
-    var DPR=Math.min(window.devicePixelRatio||1,1.75);
-    renderer.setPixelRatio(DPR);
+    try{
+      renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,powerPreference:'low-power'});
+    }catch(e){ fallback(); return; }
+    if(!renderer||!renderer.getContext || !renderer.getContext()){ fallback(); return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+
     var scene=new THREE.Scene();
     scene.fog=new THREE.Fog(0x060f1a,18,70);
     var cam=new THREE.PerspectiveCamera(55,1,0.1,120);
     cam.position.set(0,7.5,16);
-    var geo=new THREE.PlaneGeometry(120,80,150,100);
+
+    var geo=new THREE.PlaneGeometry(120,80,88,58);
     geo.rotateX(-Math.PI/2);
     var pos=geo.attributes.position;
-    var base=new Float32Array(pos.array.length);
-    base.set(pos.array);
-    var wire=new THREE.LineSegments(new THREE.WireframeGeometry(geo),
-      new THREE.LineBasicMaterial({color:0x3d8a86,transparent:true,opacity:0.16}));
+    var base=new Float32Array(pos.array.length); base.set(pos.array);
+    // one geometry, shared by wireframe mesh + points (single per-frame update)
+    var mesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x3d8a86,wireframe:true,transparent:true,opacity:0.17}));
     var pts=new THREE.Points(geo,new THREE.PointsMaterial({color:0xd09c46,size:0.09,transparent:true,opacity:0.5}));
-    scene.add(wire); scene.add(pts);
+    scene.add(mesh); scene.add(pts);
+
     var mouse={x:0,y:0};
     window.addEventListener('pointermove',function(e){
       mouse.x=(e.clientX/window.innerWidth-0.5);
       mouse.y=(e.clientY/window.innerHeight-0.5);
     },{passive:true});
+
     function resize(){
-      var w=canvas.clientWidth||window.innerWidth, h=canvas.clientHeight||window.innerHeight;
+      var w=canvas.clientWidth||hero.clientWidth||window.innerWidth;
+      var h=canvas.clientHeight||hero.clientHeight||window.innerHeight;
+      if(!w||!h) return;
       renderer.setSize(w,h,false);
       cam.aspect=w/h; cam.updateProjectionMatrix();
     }
     resize(); window.addEventListener('resize',resize);
-    var wgeo=wire.geometry, wpos=wgeo.attributes.position, wbase=new Float32Array(wpos.array.length); wbase.set(wpos.array);
+    // re-measure once layout/fonts settle
+    window.addEventListener('load',resize);
+    setTimeout(resize,300);
+
     function wave(x,z,t){
       return Math.sin(x*0.28+t*0.9)*0.55 + Math.cos(z*0.22+t*0.6)*0.45 + Math.sin((x+z)*0.11+t*0.35)*0.85;
     }
-    var t=0, running=true;
+    var t=0, running=true, raf=0;
     function tick(){
+      raf=0;
       if(running){
         t+=0.012;
         for(var i=0;i<pos.count;i++){
-          var ix=i*3, x=base[ix], z=base[ix+2];
-          pos.array[ix+1]=wave(x,z,t);
+          var ix=i*3;
+          pos.array[ix+1]=wave(base[ix],base[ix+2],t);
         }
         pos.needsUpdate=true;
-        for(var j=0;j<wpos.count;j++){
-          var jx=j*3, wx=wbase[jx], wz=wbase[jx+2];
-          wpos.array[jx+1]=wave(wx,wz,t);
-        }
-        wpos.needsUpdate=true;
         cam.position.x+=((mouse.x*3)-cam.position.x)*0.04;
         cam.position.y+=((7.5-mouse.y*2)-cam.position.y)*0.04;
         cam.lookAt(0,0,0);
         renderer.render(scene,cam);
       }
-      if(!reduced) requestAnimationFrame(tick);
+      raf=requestAnimationFrame(tick);
     }
-    if(reduced){ t=2; tick(); } else { requestAnimationFrame(tick); }
+    raf=requestAnimationFrame(tick);
+
     if('IntersectionObserver' in window){
-      new IntersectionObserver(function(en){running=en[0].isIntersecting;},{threshold:0}).observe(canvas);
+      new IntersectionObserver(function(en){ running=en[0].isIntersecting; },{threshold:0}).observe(hero);
     }
-    document.addEventListener('visibilitychange',function(){ if(document.hidden) running=false; else running=true; });
+    document.addEventListener('visibilitychange',function(){ running=!document.hidden; });
+    // free the context if the tab is torn down
+    window.addEventListener('pagehide',function(){
+      if(raf) cancelAnimationFrame(raf);
+      try{ renderer.dispose(); geo.dispose(); }catch(e){}
+    });
   })();
   /* ---------- CURSOR ---------- */
   (function(){
