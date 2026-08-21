@@ -498,19 +498,18 @@
 
 <!-- ============ FRAMEWORK ============ -->
 <section class="fw" id="framework">
-  <div class="fw-pin" id="fw-pin">
-    <div class="wrap fw-head">
-      <div class="s-head">
-        <span class="s-no">02 / The Five Modules</span>
-        <div>
-          <h2 class="s-title rv">One connected loop, from sensor to decision</h2>
-          <p class="s-kicker rv">The framework is modular by design. Each component can be developed, deployed, and validated independently while feeding the whole system, a closed loop from field sensing to maintenance action.</p>
-        </div>
+  <div class="wrap fw-head">
+    <div class="s-head">
+      <span class="s-no">02 / The Five Modules</span>
+      <div>
+        <h2 class="s-title rv">One connected loop, from sensor to decision</h2>
+        <p class="s-kicker rv">The framework is modular by design. Each component can be developed, deployed, and validated independently while feeding the whole system, a closed loop from field sensing to maintenance action.</p>
       </div>
     </div>
-    <div class="fw-stage">
-      <div class="fw-rail" aria-hidden="true"><i id="fw-prog"></i></div>
-      <div class="fw-track" id="fw-track">
+  </div>
+  <div class="fw-stage" id="fw-pin">
+    <div class="fw-rail" aria-hidden="true"><i id="fw-prog"></i></div>
+    <div class="fw-track" id="fw-track">
         <article class="fw-card"><span class="ghost">1</span><span class="mono">Module 01</span><h3>Real-Time Monitoring &amp; Digitisation</h3><p>In-service measurement and digitisation of structural health parameters using portable and fixed sensors.</p></article>
         <article class="fw-card"><span class="ghost">2</span><span class="mono">Module 02</span><h3>Secure Data Transmission</h3><p>Reliable transfer of field data to land-based analytics centres, including via satellite link from remote locations.</p></article>
         <article class="fw-card"><span class="ghost">3</span><span class="mono">Module 03</span><h3>Digital-Twin Analytics</h3><p>Advanced structural simulation and data analytics using a digital twin of the physical asset.</p></article>
@@ -518,7 +517,6 @@
         <article class="fw-card"><span class="ghost">5</span><span class="mono">Module 05</span><h3>Predictive Health Analysis</h3><p>Forecasting future condition to plan inspection and maintenance optimally over the remaining service life.</p></article>
       </div>
     </div>
-  </div>
   <div class="wrap fw-video">
     <span class="s-no" style="display:block; margin-bottom:16px;">Watch / The DHE framework explained</span>
     <div class="video-shell rv">
@@ -719,8 +717,6 @@
     <div class="pub rv"><div class="yr">2026</div><div><h3>Special Issue: From the Titanic Era to the AI Era — A Century of Transformation in Ships and Offshore Structures</h3><p class="meta">Ships and Offshore Structures, 2026, 21:1–3.</p><p class="authors">Paik JK.</p><span class="tag">Journal Article</span></div><span class="arrow" aria-hidden="true">→</span></div>
 
     <div class="pub rv"><div class="yr">UCL</div><div><h3>Marine Safety and Digital Healthcare Engineering Group</h3><p class="meta"><a class="doi" href="https://www.ucl.ac.uk/engineering/marine-safety-and-digital-healthcare-engineering-group" target="_blank" rel="noopener">ucl.ac.uk/engineering/marine-safety-and-digital-healthcare-engineering-group</a></p><p class="authors">University College London, Department of Mechanical Engineering.</p><span class="tag">Research Group</span></div><span class="arrow" aria-hidden="true">→</span></div>
-
-    <p class="pub-note rv">For the full publication record including under-review manuscripts see <a href="https://azizsindi.github.io/#publications">azizsindi.github.io</a>.</p>
   </div>
 </section>
 <!-- ============ RESEARCHER ============ -->
@@ -975,16 +971,15 @@
   ScrollTrigger.matchMedia({
     '(min-width: 961px)':function(){
       var track=document.getElementById('fw-track');
-      var dist=function(){return track.scrollWidth-window.innerWidth+96;};
+      var stage=document.getElementById('fw-pin');
+      function dist(){ return Math.max(0, track.scrollWidth - window.innerWidth + 96); }
       gsap.to(track,{x:function(){return -dist();},ease:'none',
-        scrollTrigger:{trigger:'#fw-pin',start:'top top',end:function(){return '+='+dist();},
+        scrollTrigger:{trigger:stage,start:'top top',end:function(){return '+='+dist();},
           pin:true,scrub:.6,invalidateOnRefresh:true,anticipatePin:1}});
       gsap.to('#fw-prog',{scaleX:1,ease:'none',
-        scrollTrigger:{trigger:'#fw-pin',start:'top top',end:function(){return '+='+dist();},scrub:.6}});
-      gsap.utils.toArray('.fw-card').forEach(function(c,i){
-        gsap.from(c,{opacity:0,y:40,duration:.7,delay:i*.05,ease:'power3.out',
-          scrollTrigger:{trigger:'#fw-pin',start:'top 70%'}});
-      });
+        scrollTrigger:{trigger:stage,start:'top top',end:function(){return '+='+dist();},scrub:.6}});
+      gsap.from('.fw-card',{opacity:0,y:30,stagger:.06,duration:.6,ease:'power3.out',
+        scrollTrigger:{trigger:'#framework',start:'top 60%'}});
     },
     '(max-width: 960px)':function(){
       gsap.utils.toArray('.fw-card').forEach(function(c){
