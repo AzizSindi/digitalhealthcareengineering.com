@@ -17,10 +17,12 @@
 <meta name="description" content="Digital Healthcare Engineering (DHE) is a modular framework for the lifecycle digitalisation of ships and offshore structures, integrating real-time monitoring, digital twins, AI diagnostics, and predictive maintenance. Conceived in 2020 and first published in 2021 by Abdulaziz Faisal Sindi at UCL." />
 <meta name="author" content="Abdulaziz Faisal Sindi" />
 <meta name="keywords" content="Digital Healthcare Engineering, DHE, lifecycle digitalisation, ships, offshore structures, offshore wind turbines, monopile, digital twin, structural health monitoring, predictive maintenance, AI diagnostics, UCL, Abdulaziz Sindi" />
+<link rel="canonical" href="https://digitalhealthcareengineering.com/" />
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Digital Healthcare Engineering (DHE)" />
 <meta property="og:title" content="Digital Healthcare Engineering (DHE)" />
 <meta property="og:description" content="A modular framework for lifecycle digitalisation of ships and offshore structures: real-time monitoring, digital twins, AI diagnostics, and predictive maintenance." />
-<meta property="og:url" content="https://www.digitalhealthcareengineering.com" />
+<meta property="og:url" content="https://digitalhealthcareengineering.com/" />
 <meta name="google-site-verification" content="TqyU3IZ0YurffqJufUUSIOu-iRARzYbLlqtHQMUQfKU" />
 
 <script type="application/ld+json">
@@ -29,29 +31,87 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://www.digitalhealthcareengineering.com/#website",
-      "url": "https://www.digitalhealthcareengineering.com/",
+      "@id": "https://digitalhealthcareengineering.com/#website",
+      "url": "https://digitalhealthcareengineering.com/",
       "name": "Digital Healthcare Engineering (DHE)",
       "description": "A modular framework for the lifecycle digitalisation of ships and offshore structures.",
-      "about": { "@id": "https://www.digitalhealthcareengineering.com/#dhe" }
+      "about": {
+        "@id": "https://digitalhealthcareengineering.com/#framework"
+      },
+      "author": {
+        "@id": "https://digitalhealthcareengineering.com/#sindi"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://digitalhealthcareengineering.com/#framework",
+      "name": "Digital Healthcare Engineering (DHE) framework",
+      "alternateName": [
+        "DHE framework",
+        "Digital Healthcare Engineering",
+        "DHE"
+      ],
+      "description": "A modular framework for the lifecycle digitalisation of ships and offshore structures: real-time monitoring and digitisation, secure data transmission, digital-twin analytics, AI-driven diagnostics, and predictive health analysis. Conceived by Abdulaziz Faisal Sindi in 2020 and first published in 2021 (Sindi, Thomas & Paik, ICSOS 2021); named Digital Healthcare Engineering in 2024.",
+      "creator": {
+        "@id": "https://digitalhealthcareengineering.com/#sindi"
+      },
+      "dateCreated": "2020",
+      "citation": [
+        {
+          "@id": "https://digitalhealthcareengineering.com/#icsos2021"
+        },
+        {
+          "@id": "https://digitalhealthcareengineering.com/#dce2024"
+        }
+      ],
+      "subjectOf": {
+        "@id": "https://digitalhealthcareengineering.com/#dhe"
+      },
+      "url": "https://digitalhealthcareengineering.com/"
     },
     {
       "@type": "DefinedTerm",
-      "@id": "https://www.digitalhealthcareengineering.com/#dhe",
+      "@id": "https://digitalhealthcareengineering.com/#dhe",
       "name": "Digital Healthcare Engineering",
       "alternateName": "DHE",
-      "description": "A modular framework for the lifecycle digitalisation of ships and offshore structures, integrating real-time structural health monitoring, secure data transmission, digital-twin analytics, AI-driven diagnostics, and predictive maintenance. The underlying framework was conceived and proposed by Abdulaziz Sindi in 2020, first published in 2021 (Sindi, Thomas & Paik, ICSOS 2021), and was later presented under the name Digital Healthcare Engineering.",
-      "url": "https://www.digitalhealthcareengineering.com/"
+      "description": "Name of the framework for the lifecycle digitalisation of ships and offshore structures conceived by Abdulaziz Faisal Sindi in 2020. The term was introduced by Jeom Kee Paik in a 2024 editorial article.",
+      "url": "https://digitalhealthcareengineering.com/#origin"
     },
     {
       "@type": "Person",
-      "@id": "https://www.digitalhealthcareengineering.com/#sindi",
+      "@id": "https://digitalhealthcareengineering.com/#paik",
+      "name": "Jeom Kee Paik",
+      "alternateName": "Jeom-Kee Paik",
+      "description": "Introduced the term Digital Healthcare Engineering (DHE) in a 2024 editorial article."
+    },
+    {
+      "@type": "Person",
+      "@id": "https://digitalhealthcareengineering.com/#sindi",
       "name": "Abdulaziz Faisal Sindi",
+      "alternateName": [
+        "Abdulaziz Sindi",
+        "Aziz Sindi"
+      ],
       "givenName": "Abdulaziz",
       "familyName": "Sindi",
-      "jobTitle": "PhD Researcher",
-      "affiliation": { "@type": "CollegeOrUniversity", "name": "University College London" },
-      "description": "PhD researcher in Mechanical Engineering at University College London who proposed the modular framework for lifecycle digitalisation of ships and offshore structures that became known as Digital Healthcare Engineering (DHE).",
+      "honorificSuffix": "PhD",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "University College London"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "University College London"
+      },
+      "description": "Conceived and proposed the framework for the lifecycle digitalisation of ships and offshore structures known as Digital Healthcare Engineering (DHE) in 2020, and first published it in 2021. PhD in Offshore Structural Engineering and Digitalisation, University College London (2026).",
+      "knowsAbout": [
+        "Digital Healthcare Engineering",
+        "Lifecycle digitalisation",
+        "Digital twins",
+        "Structural health monitoring",
+        "Offshore wind turbines",
+        "Ships and offshore structures"
+      ],
       "url": "https://azizsindi.github.io",
       "sameAs": [
         "https://orcid.org/0009-0009-2358-2190",
@@ -63,30 +123,58 @@
     },
     {
       "@type": "ScholarlyArticle",
+      "@id": "https://digitalhealthcareengineering.com/#icsos2021",
       "name": "A state-of-the-art on the digital twin modelling for lifetime healthcare of ships and offshore structures",
+      "description": "First publication of the framework now known as Digital Healthcare Engineering (DHE).",
       "datePublished": "2021",
       "isPartOf": "Proceedings of the 2021 International Conference on Ships and Offshore Structures (ICSOS)",
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10212690",
       "author": [
-        { "@type": "Person", "name": "Abdulaziz Sindi" },
-        { "@type": "Person", "name": "Giles Thomas" },
-        { "@type": "Person", "name": "Jeom Kee Paik" }
+        {
+          "@id": "https://digitalhealthcareengineering.com/#sindi"
+        },
+        {
+          "@type": "Person",
+          "name": "Giles Thomas"
+        },
+        {
+          "@id": "https://digitalhealthcareengineering.com/#paik"
+        }
       ],
-      "about": { "@id": "https://www.digitalhealthcareengineering.com/#dhe" }
+      "about": {
+        "@id": "https://digitalhealthcareengineering.com/#framework"
+      }
     },
     {
       "@type": "ScholarlyArticle",
+      "@id": "https://digitalhealthcareengineering.com/#dce2024",
       "name": "Advancing digital healthcare engineering for ageing ships and offshore structures: an in-depth review and feasibility analysis",
       "datePublished": "2024",
       "isPartOf": "Data-Centric Engineering",
       "sameAs": "https://doi.org/10.1017/dce.2024.14",
       "author": [
-        { "@type": "Person", "name": "Abdulaziz Sindi" },
-        { "@type": "Person", "name": "Hyeong Jin Kim" },
-        { "@type": "Person", "name": "Young Jun Yang" },
-        { "@type": "Person", "name": "Giles Thomas" },
-        { "@type": "Person", "name": "Jeom Kee Paik" }
+        {
+          "@id": "https://digitalhealthcareengineering.com/#sindi"
+        },
+        {
+          "@type": "Person",
+          "name": "Hyeong Jin Kim"
+        },
+        {
+          "@type": "Person",
+          "name": "Young Jun Yang"
+        },
+        {
+          "@type": "Person",
+          "name": "Giles Thomas"
+        },
+        {
+          "@id": "https://digitalhealthcareengineering.com/#paik"
+        }
       ],
-      "about": { "@id": "https://www.digitalhealthcareengineering.com/#dhe" }
+      "about": {
+        "@id": "https://digitalhealthcareengineering.com/#framework"
+      }
     }
   ]
 }
@@ -531,7 +619,7 @@
       <span class="s-no">03 / Origin &amp; History</span>
       <div>
         <h2 class="s-title rv">How the framework developed</h2>
-        <p class="s-kicker rv">Digital Healthcare Engineering grew out of an integrated framework for the lifecycle health management of marine and offshore assets, conceived in 2020, published in 2021, and developed over the following years into the system described on this site.</p>
+        <p class="s-kicker rv">Digital Healthcare Engineering began as an integrated framework for the lifecycle health management of marine and offshore assets, conceived by Abdulaziz Sindi in 2020 and published in 2021. The framework took its present name in 2024, and has since developed into the system described on this site.</p>
       </div>
     </div>
     <div class="tl">
@@ -546,13 +634,13 @@
         <span class="tl-node" aria-hidden="true"></span>
         <p class="tl-year">2021</p>
         <h3>The framework is published</h3>
-        <p>Sindi, Thomas and Paik published the state-of-the-art review paper <em>A State-of-the-Art on Digital Twin Modelling for Lifetime Healthcare of Ships and Offshore Structures</em> at the <a href="https://discovery.ucl.ac.uk/id/eprint/10212690" target="_blank" rel="noopener">International Conference on Ships and Offshore Structures</a>. The coauthored review paper included an original contribution created by <a href="https://profiles.ucl.ac.uk/81227-abdulaziz-faisal-sindi-sindi/about" target="_blank" rel="noopener">Abdulaziz Sindi</a>: the maritime digitalisation framework. This framework established the integrated technical architecture that forms the foundation of maritime DHE.</p>
+        <p>Sindi, Thomas and Paik published the state-of-the-art review paper <em>A State-of-the-Art on Digital Twin Modelling for Lifetime Healthcare of Ships and Offshore Structures</em> at the <a href="https://discovery.ucl.ac.uk/id/eprint/10212690" target="_blank" rel="noopener">International Conference on Ships and Offshore Structures</a>. The coauthored review paper included an original contribution created by <a href="https://profiles.ucl.ac.uk/81227-abdulaziz-faisal-sindi-sindi/about" target="_blank" rel="noopener">Abdulaziz Sindi</a>: the maritime digitalisation framework. This framework established the integrated technical architecture that forms the foundation of DHE.</p>
       </div>
       <div class="tl-item">
         <span class="tl-node" aria-hidden="true"></span>
         <p class="tl-year">2024</p>
         <h3>Reviewed in full, and named</h3>
-        <p><a href="https://profiles.ucl.ac.uk/81227-abdulaziz-faisal-sindi-sindi/about" target="_blank" rel="noopener">Abdulaziz Sindi</a> led the first comprehensive review and feasibility analysis of the framework for ageing ships and offshore structures as first author in <a href="https://doi.org/10.1017/dce.2024.14" target="_blank" rel="noopener">Data-Centric Engineering</a>. During the same year, Jeom-Kee Paik introduced the term Digital Healthcare Engineering (DHE) in an editorial article. The terminology provided a name for Sindi's pre-existing framework and broadened the framing of the research programme to include human well-being alongside structural health management.</p>
+        <p><a href="https://profiles.ucl.ac.uk/81227-abdulaziz-faisal-sindi-sindi/about" target="_blank" rel="noopener">Abdulaziz Sindi</a> led the first comprehensive review and feasibility analysis of the framework for ageing ships and offshore structures as first author in <a href="https://doi.org/10.1017/dce.2024.14" target="_blank" rel="noopener">Data-Centric Engineering</a>. During the same year, Jeom Kee Paik introduced the term Digital Healthcare Engineering (DHE) in an editorial article, giving a name to Sindi's existing framework and broadening the framing of the research programme to include human well-being alongside structural health management.</p>
       </div>
       <div class="tl-item">
         <span class="tl-node" aria-hidden="true"></span>
@@ -730,9 +818,9 @@
     </div>
     <div class="res-grid">
       <div>
-        <p class="body rv">The framework at the core of Digital Healthcare Engineering was conceived and proposed by Abdulaziz Faisal Sindi in 2020, before his doctoral programme at University College London began, and first published in his 2021 conference paper. The framework has since developed into DHE and expanded into an active research programme spanning multiple asset classes and institutions.</p>
-        <p class="body rv">Abdulaziz is a PhD researcher in the Department of Mechanical Engineering at UCL, working at the intersection of structural integrity, digital twins, and AI-driven diagnostics for marine and offshore infrastructure. His thesis applies the DHE framework specifically to ageing monopile offshore wind turbines.</p>
-        <p class="body rv">The work is supported by a full doctoral scholarship from the Kingdom of Saudi Arabia, administered through the Saudi Arabian Cultural Bureau in London, and has been recognised with a Certificate of Recognition from the Creativity and Innovation Program of the Royal Embassy of Saudi Arabia Cultural Bureau in London.</p>
+        <p class="body rv">The framework at the core of Digital Healthcare Engineering was conceived and proposed by Abdulaziz Faisal Sindi in 2020, before his doctoral programme at University College London began, and first published in his 2021 conference paper. Named Digital Healthcare Engineering in 2024, it has since expanded into an active research programme spanning multiple asset classes and institutions.</p>
+        <p class="body rv">Abdulaziz holds a PhD in Offshore Structural Engineering and Digitalisation from UCL, awarded in 2026. His doctoral research, in the Department of Mechanical Engineering, applied the DHE framework to ageing monopile offshore wind turbines, at the intersection of structural integrity, digital twins, and AI-driven diagnostics for marine and offshore infrastructure.</p>
+        <p class="body rv">The work was supported by a full doctoral scholarship from the Kingdom of Saudi Arabia, administered through the Saudi Arabian Cultural Bureau in London, and has been recognised with a Certificate of Recognition from the Creativity and Innovation Program of the Royal Embassy of Saudi Arabia Cultural Bureau in London.</p>
         <div class="plinks rv">
           <a class="plink" href="https://azizsindi.github.io" target="_blank" rel="noopener">Personal Site</a>
           <a class="plink" href="https://profiles.ucl.ac.uk/81227-abdulaziz-faisal-sindi-sindi/about" target="_blank" rel="noopener">UCL Profile</a>

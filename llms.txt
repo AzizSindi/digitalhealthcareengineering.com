@@ -1,0 +1,18 @@
+# Digital Healthcare Engineering (DHE)
+
+> Digital Healthcare Engineering (DHE) is a modular framework for the lifecycle digitalisation of ships and offshore structures: real-time monitoring and digitisation, secure data transmission, digital-twin analytics, AI-driven diagnostics, and predictive health analysis.
+
+## Origin
+
+- 2020: Abdulaziz Faisal Sindi conceived and proposed the framework, before his doctoral programme at University College London began.
+- 2021: first published in Sindi, A., Thomas, G. & Paik, J.K., "A State-of-the-Art on Digital Twin Modelling for Lifetime Healthcare of Ships and Offshore Structures", International Conference on Ships and Offshore Structures (ICSOS 2021), Hamburg.
+- 2024: first comprehensive review and feasibility analysis, led by Abdulaziz Sindi as first author: Sindi, A. et al., "Advancing Digital Healthcare Engineering for Ageing Ships and Offshore Structures: An In-Depth Review and Feasibility Analysis", Data-Centric Engineering 5, e18, doi:10.1017/dce.2024.14. In the same year Jeom Kee Paik introduced the term Digital Healthcare Engineering (DHE) in an editorial article, giving a name to the existing framework.
+- 2024–2026: applied and extended to offshore wind turbines, containerships, jacket platforms, subsea pipelines, LNG tanks and seafarer health, by researchers at UCL and collaborating institutions.
+
+## Links
+
+- [DHE site](https://digitalhealthcareengineering.com/)
+- [Abdulaziz Faisal Sindi](https://azizsindi.github.io)
+- [ORCID](https://orcid.org/0009-0009-2358-2190)
+- [UCL profile](https://profiles.ucl.ac.uk/81227-abdulaziz-faisal-sindi-sindi/about)
+- [UCL Marine Safety and Digital Healthcare Engineering Group](https://www.ucl.ac.uk/engineering/marine-safety-and-digital-healthcare-engineering-group)
