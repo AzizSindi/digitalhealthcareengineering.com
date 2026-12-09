@@ -18,6 +18,9 @@
 <meta name="author" content="Abdulaziz Faisal Sindi" />
 <meta name="keywords" content="Digital Healthcare Engineering, DHE, lifecycle digitalisation, ships, offshore structures, offshore wind turbines, monopile, digital twin, structural health monitoring, predictive maintenance, AI diagnostics, UCL, Abdulaziz Sindi" />
 <link rel="canonical" href="https://digitalhealthcareengineering.com/" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Digital Healthcare Engineering (DHE)" />
 <meta property="og:title" content="Digital Healthcare Engineering (DHE)" />
@@ -226,13 +229,6 @@
     animation:grain 7s steps(8) infinite;}
   @keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,2%)}50%{transform:translate(2%,-1%)}75%{transform:translate(-1%,-2%)}}
 
-  /* cursor */
-  .cur-dot,.cur-ring{position:fixed; top:0; left:0; pointer-events:none; z-index:3000; border-radius:50%; transform:translate(-50%,-50%); display:none;}
-  .cur-dot{width:6px; height:6px; background:var(--brass-soft);}
-  .cur-ring{width:34px; height:34px; border:1px solid rgba(208,156,70,.55); transition:width .25s var(--ease),height .25s var(--ease),border-color .25s;}
-  body.cur-on .cur-dot,body.cur-on .cur-ring{display:block;}
-  body.cur-on.cur-grow .cur-ring{width:58px; height:58px; border-color:var(--teal);}
-  @media(pointer:coarse){.cur-dot,.cur-ring{display:none !important;}}
 
   /* progress */
   .progress{position:fixed; top:0; left:0; right:0; height:2px; z-index:1200; background:transparent;}
@@ -485,8 +481,6 @@
 <script>document.documentElement.classList.remove('no-js');</script>
 
 <div class="grain" aria-hidden="true"></div>
-<div class="cur-dot" aria-hidden="true"></div>
-<div class="cur-ring" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><span id="prog"></span></div>
 
 <div class="loader" id="loader" aria-hidden="true">
@@ -954,21 +948,6 @@
     window.addEventListener('pagehide',function(){
       if(raf) cancelAnimationFrame(raf);
       try{ renderer.dispose(); geo.dispose(); }catch(e){}
-    });
-  })();
-  /* ---------- CURSOR ---------- */
-  (function(){
-    if(!window.matchMedia('(pointer:fine)').matches||reduced) return;
-    document.body.classList.add('cur-on');
-    var dot=document.querySelector('.cur-dot'), ring=document.querySelector('.cur-ring');
-    var x=innerWidth/2,y=innerHeight/2,rx=x,ry=y;
-    addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY;
-      dot.style.left=x+'px';dot.style.top=y+'px';},{passive:true});
-    (function loop(){rx+=(x-rx)*.16;ry+=(y-ry)*.16;
-      ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
-    document.querySelectorAll('a,button,.pub,.app,.need').forEach(function(el){
-      el.addEventListener('pointerenter',function(){document.body.classList.add('cur-grow');});
-      el.addEventListener('pointerleave',function(){document.body.classList.remove('cur-grow');});
     });
   })();
 
