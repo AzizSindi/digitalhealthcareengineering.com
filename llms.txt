@@ -5,9 +5,47 @@
 ## Origin
 
 - 2020: Abdulaziz Faisal Sindi conceived and proposed the framework, before his doctoral programme at University College London began.
-- 2021: first published in Sindi, A., Thomas, G. & Paik, J.K., "A State-of-the-Art on Digital Twin Modelling for Lifetime Healthcare of Ships and Offshore Structures", International Conference on Ships and Offshore Structures (ICSOS 2021), Hamburg.
-- 2024: first comprehensive review and feasibility analysis, led by Abdulaziz Sindi as first author: Sindi, A. et al., "Advancing Digital Healthcare Engineering for Ageing Ships and Offshore Structures: An In-Depth Review and Feasibility Analysis", Data-Centric Engineering 5, e18, doi:10.1017/dce.2024.14. In the same year Jeom Kee Paik introduced the term Digital Healthcare Engineering (DHE) in an editorial article, building on the framework proposed in 2021 and broadening the concept to include seafarer and offshore-worker well-being (Sindi & Paik, 2025, doi:10.5957/SMC-2025-049).
+- 2021: first published in Sindi, A., Thomas, G. & Paik, J.K., "A State-of-the-Art on the Digital Twin Modelling for Lifetime Healthcare of Ships and Offshore Structures", International Conference on Ships and Offshore Structures (ICSOS 2021), Hamburg.
+- 2024: first comprehensive review and feasibility analysis, led by Abdulaziz Sindi as first author: Sindi, A. et al., "Advancing Digital Healthcare Engineering for Aging Ships and Offshore Structures: An In-Depth Review and Feasibility Analysis", Data-Centric Engineering 5, e18, doi:10.1017/dce.2024.14. In the same year Jeom Kee Paik introduced the term Digital Healthcare Engineering (DHE) in an editorial article, building on the framework proposed in 2021 and broadening the concept to include seafarer and offshore-worker well-being (Sindi & Paik, 2025, doi:10.5957/SMC-2025-049).
 - 2024–2026: applied and extended to offshore wind turbines, containerships, jacket platforms, subsea pipelines, LNG tanks and seafarer health, by researchers at UCL and collaborating institutions.
+
+## Publications on DHE
+
+- Abdulaziz Sindi, Giles Thomas, Jeom Kee Paik (2021). A State-of-the-Art on the Digital Twin Modelling for Lifetime Healthcare of Ships and Offshore Structures. https://discovery.ucl.ac.uk/id/eprint/10212690
+- Abdulaziz Sindi, Hyeong Jin Kim, Young Jun Yang, Giles Thomas, Jeom Kee Paik (2024). Advancing Digital Healthcare Engineering for Aging Ships and Offshore Structures: An In-Depth Review and Feasibility Analysis. https://doi.org/10.1017/dce.2024.14
+- Jeom Kee Paik (2024). Enhancing Safety and Sustainability through Digital Healthcare Engineering. https://discovery.ucl.ac.uk/id/eprint/10192344
+- Abdulaziz Sindi, Hyeong Jin Kim, Igor A. Chaves, Jeom Kee Paik (2024). Effect of Corrosion Wastage on the Limit States of Monopile-Type Offshore Wind Turbines Under Combined Wind and Rotor Blade Rotation. https://doi.org/10.1002/maco.202414378
+- Najwa Mohammad Fadzil, Mohd Fakri Muda, Muhammad Daniel Abdul Shahid, Wan Azani Mustafa, Mohd Hairil Mohd, Jeom Kee Paik, Mohd Hisbany Mohd Hashim (2024). Digital Healthcare Engineering for Aging Offshore Pipelines: A State-of-the-Art Review. https://doi.org/10.1080/17445302.2024.2424320
+- Weixing Duan, P. J. Tan, Jeom Kee Paik (2024). Enhancing Safety and Resilience of Ageing Land-Based LNG Tank Structures through Digital Healthcare Engineering: A Feasibility Assessment in Seismic Environments. https://doi.org/10.1080/17445302.2024.2428229
+- Meng-Xuan Cui, Kunhou He, Fang Wang, Jeom Kee Paik (2025). Human Digital Healthcare Engineering for Enhancing the Health and Well-Being of Seafarers and Offshore Workers: A Comprehensive Review. https://doi.org/10.3390/systems13050335
+- Yuheng Xie, Hyeong Jin Kim, Yuanchao Yin, Keyang Liu, Tom A. Smith, Jeom Kee Paik (2025). Enhancing the Safety and Sustainability of Aging Jacket-Type Offshore Wind Turbines in Extreme Weather Conditions through Digital Healthcare Engineering: A Literature Review. https://doi.org/10.1080/17445302.2025.2502868
+- Hyeong Jin Kim, Jeom Kee Paik (2025). A Digital Twin Model within the Framework of a Digital Healthcare Engineering System for Aging Containership Hull Structures. https://doi.org/10.1080/17445302.2025.2505827
+- Hyeong Jin Kim, Yuheng Xie, Jeom Kee Paik (2025). Predictive Health Analysis for Future Maintenance Planning in Aging Containership Hull Structures within Digital Healthcare Engineering Systems. https://doi.org/10.1115/OMAE2025-157144
+- Abdulaziz Sindi, Jeom Kee Paik (2025). Digital Healthcare Engineering System for Enhancing the Safety and Sustainability of Aging Monopile Offshore Wind Turbines in Storm Conditions. https://doi.org/10.5957/SMC-2025-049
+- Keyang Liu, Yuanchang Liu, Baoping Cai, Jeom Kee Paik (2026). A Calculation Method for the Digital Twin of Aging Jacket Platforms within the Digital Healthcare Engineering Framework. https://doi.org/10.1016/j.oceaneng.2025.123367
+- Jeom Kee Paik (2026). From the Titanic Era to the AI Era: Digital Healthcare Engineering as a Lifecycle, Real-Time, Intelligent, Integrated Management Solution Driven by AI, Digital Twin, and High-Speed Communication Technologies. https://doi.org/10.1080/17445302.2025.2604253
+- Mohd Hairil Mohd, Mohd Fakri Muda, Yasuo Kitane, Akihiko Sato, Mohd Hisbany Mohd Hashim, Jeom Kee Paik (2026). A Systematic Mapping Study on Data-Driven Methods within the Digital Healthcare Engineering Framework for Composite FRP Repairs of Offshore Pipelines. https://doi.org/10.1080/17445302.2025.2609960
+- Keyang Liu, Baoping Cai, Yuheng Xie, Hyeong Jin Kim, Mohd Hairil Mohd, Yuanchang Liu, Jeom Kee Paik (2026). Digital Healthcare Engineering for Enhancing the Safety and Sustainability of Aging Jacket Platforms: A Comprehensive Review and Gap Analysis. https://doi.org/10.1016/j.ssci.2026.107175
+- Hyeong Jin Kim (2026). Proactive Health Management of Ageing Containerships in Rough Weather through Digital Healthcare Engineering. Doctoral thesis, University College London. https://discovery.ucl.ac.uk/id/eprint/10227947/
+- Abdulaziz Sindi (2026). Digital Healthcare Engineering for Life-Cycle Safety and Sustainability of Ageing Monopile Offshore Wind Turbines under Extreme Storm Conditions. https://discovery.ucl.ac.uk/id/eprint/10230480/
+- Keyang Liu, Jeom Kee Paik (2026). An Intelligent Structural Integrity Assessment Method for Aging Jacket Platforms within the Digital Healthcare Engineering Framework. https://doi.org/10.1016/j.marstruc.2026.104321
+
+## Focused and related digitalisation studies
+
+- Jeom Kee Paik, Hyeong Jin Kim, Brian Thomas (2026). The Digital Reconstruction and Resurrection of the RMS Titanic’s Sinking. https://doi.org/10.1080/17445302.2025.2603417
+- Jeom Kee Paik (2026). Special Issue: From the Titanic Era to the AI Era — A Century of Transformation in Ships and Offshore Structures. https://doi.org/10.1080/17445302.2025.2603413
+- Seung Woo Song, Jun Hyuk Yang, Beom-Seon Jang, Adnan Kefal, Do Kyun Kim (2026). Fourier Neural Operator Surrogate for Automated Stress Conversion-Based Structural Health Monitoring of Complex Marine Infrastructure. https://doi.org/10.1016/j.autcon.2026.106836
+- Seung Woo Song, Woo Jin Kim, Chungkuk Jin, Jeom Kee Paik, Do Kyun Kim (2026). Real-Time Stress Error Correction for Digital Twins Using a Conversion Model and RNN Residual Transfer. https://doi.org/10.1115/OMAE2026-180108
+- Hyeong Jin Kim, Jeom Kee Paik (2026). Collision Safety Design and Engineering of a Concrete-Shielded SMR Compartment in a 25,800 TEU SMR-Powered Containership. https://doi.org/10.1080/17445302.2026.2707182
+
+## Open research data
+
+- Abdulaziz Sindi, Giles Thomas, Wang Wang, Jeom Kee Paik (2026). Processed Numerical Data Supporting “Development of a Digital Twin Module within the Digital Healthcare Engineering System for Aging Monopile-Type Offshore Wind Turbines”. https://doi.org/10.5281/zenodo.18275571
+- Hyeong Jin Kim, Kunhou He, Yuheng Xie, Jeom Kee Paik (2026). Full-Scale Shipboard Demonstration of Digital Healthcare Engineering for Proactive Structural Health Management of Aging Containerships. https://doi.org/10.5281/zenodo.24133378
+
+## Collaboration
+
+- UCL is one of six partner universities in SADIT-MAR (https://saditmar.org/about/), an international academic network for safe digital transformation in the maritime industry, funded by Lloyd's Register Foundation and coordinated by Yildiz Technical University. In 2026 the network met in Hamburg and Rostock (February), at Universiti Malaysia Terengganu (April) and at UCL (July). The group also presented its DHE research in a workshop at Lloyd's Register in 2026.
 
 ## Links
 
