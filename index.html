@@ -357,25 +357,25 @@
   .needs{display:grid; gap:14px;}
   .need{border:1px solid var(--line-d); background:rgba(242,236,221,.025); padding:22px 24px; border-radius:3px; transition:transform .45s var(--ease), border-color .35s, background .35s;}
   .need:hover{transform:translateY(-4px); border-color:rgba(185,133,47,.55); background:rgba(185,133,47,.06);}
-  .need h4{font-size:17.5px; margin-bottom:6px; color:var(--paper);}
-  .need p{font-size:14.5px; color:var(--mist);}
-  .need .mono{color:var(--teal); display:block; margin-bottom:10px;}
+  .need h3{font-size:22px; line-height:1.2; margin-bottom:10px; color:var(--paper);}
+  .need p,.need li{font-size:16px; line-height:1.55; color:var(--mist-soft);}
+  .need ul{list-style:none; padding:0; margin-top:14px;}
+  .need li{padding:10px 0; border-top:1px solid var(--line-d);}
+  .need li:last-child{padding-bottom:0;}
+  .need li b{color:var(--paper); font-weight:600;}
 
   /* framework horizontal */
   .fw{background:linear-gradient(180deg,var(--abyss),var(--ink) 40%,var(--abyss));}
-  .fw-pin{position:relative;}
   .fw-head{padding-top:clamp(90px,12vw,140px);}
-  .fw-stage{height:100vh; display:flex; flex-direction:column; justify-content:center; overflow:hidden;}
-  .fw-rail{height:1px; background:var(--line-d); margin:0 clamp(22px,4vw,48px) 34px; position:relative;}
-  .fw-rail i{position:absolute; inset:0; background:linear-gradient(90deg,var(--brass),var(--teal)); transform:scaleX(0); transform-origin:left;}
-  .fw-track{display:flex; gap:clamp(20px,2.5vw,34px); padding:0 clamp(22px,4vw,48px); will-change:transform;}
-  .fw-card{position:relative; flex:0 0 clamp(300px,34vw,440px); border:1px solid var(--line-d); background:rgba(242,236,221,.03); border-radius:4px; padding:34px 30px 30px; min-height:340px; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; transition:border-color .35s, background .35s;}
-  .fw-card:hover{border-color:rgba(61,138,134,.6); background:rgba(61,138,134,.05);}
-  .fw-card .ghost{position:absolute; top:-28px; right:-6px; font-family:"Fraunces",serif; font-size:170px; line-height:1; color:transparent; -webkit-text-stroke:1px rgba(242,236,221,.10); pointer-events:none;}
-  .fw-card .mono{color:var(--brass-soft); margin-bottom:14px;}
-  .fw-card h3{font-size:clamp(20px,2vw,25px); color:var(--paper); margin-bottom:10px;}
-  .fw-card p{font-size:14.5px; color:var(--mist);}
-  .fw-video{padding:clamp(70px,9vw,110px) 0 clamp(90px,12vw,140px);}
+  .fw-steps{list-style:none; padding:0; display:grid; grid-template-columns:repeat(5,1fr); column-gap:28px;}
+  .fw-step{position:relative; padding-top:62px;}
+  .fw-step .num{position:absolute; top:0; left:0; z-index:1; width:40px; height:40px; border:1px solid var(--brass); border-radius:50%; background:#0a1521; display:flex; align-items:center; justify-content:center; font-family:"Fraunces",serif; font-size:18px; line-height:1; color:var(--brass-soft);}
+  .fw-step::before{content:""; position:absolute; top:20px; left:52px; right:-16px; height:1px; background:rgba(208,156,70,.45);}
+  .fw-step::after{content:""; position:absolute; top:17px; right:-16px; width:7px; height:7px; border-top:1px solid var(--brass-soft); border-right:1px solid var(--brass-soft); transform:rotate(45deg);}
+  .fw-step:last-child::before,.fw-step:last-child::after{display:none;}
+  .fw-step h3{font-size:21px; line-height:1.2; color:var(--paper); margin-bottom:12px;}
+  .fw-step p{font-size:16px; line-height:1.55; color:var(--mist-soft);}
+  .fw-video{padding-top:clamp(70px,9vw,110px); padding-bottom:clamp(90px,12vw,140px);}
   .video-shell{position:relative; max-width:880px; border:1px solid var(--line-d); border-radius:4px; overflow:hidden;}
   .video-shell::before{content:""; display:block; padding-bottom:56.25%;}
   .video-shell iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
@@ -488,10 +488,11 @@
   @media(max-width:960px){
     .what-grid,.res-grid{grid-template-columns:1fr; gap:44px;}
     .app-grid{grid-template-columns:1fr 1fr;}
-    .fw-stage{height:auto; padding:20px 0 10px;}
-    .fw-track{flex-direction:column; padding:0 clamp(22px,4vw,48px);}
-    .fw-card{flex:1 1 auto; min-height:0;}
-    .fw-rail{display:none;}
+    .fw-steps{grid-template-columns:1fr;}
+    .fw-step{padding:6px 0 34px 62px;}
+    .fw-step:last-child{padding-bottom:0;}
+    .fw-step::before{top:48px; bottom:8px; left:20px; right:auto; width:1px; height:auto;}
+    .fw-step::after{top:auto; bottom:8px; left:17px; right:auto; transform:rotate(135deg);}
     nav.desk{display:none;}
     .burger{display:block;}
   }
@@ -600,10 +601,17 @@
         </div>
       </div>
       <div class="needs">
-        <div class="need rv"><span class="mono">Threat / 01</span><h4>Corrosion wastage</h4><p>Metal loss from seawater exposure progressively reduces structural capacity and is difficult to quantify without continuous monitoring.</p></div>
-        <div class="need rv"><span class="mono">Threat / 02</span><h4>Fatigue cracking</h4><p>Cyclic loading from waves, wind, and operational forces accumulates damage that can propagate undetected without real-time sensing.</p></div>
-        <div class="need rv"><span class="mono">Threat / 03</span><h4>Mechanical damage</h4><p>Impact events, denting, and deformation alter structural performance in ways that static inspection intervals cannot reliably capture.</p></div>
-        <div class="need rv"><span class="mono">Threat / 04</span><h4>Remote operation</h4><p>Offshore structures are far from shore and human expertise, making continuous digital oversight essential rather than optional.</p></div>
+        <div class="need rv"><h3>Ageing</h3><p>Age-related degradation accumulates over decades of service and reduces structural strength.</p>
+          <ul>
+            <li><b>Corrosion wastage:</b> metal loss from seawater exposure.</li>
+            <li><b>Fatigue cracking:</b> crack growth under cyclic wave, wind, and operational loads.</li>
+            <li><b>Mechanical denting:</b> local deformation from impacts.</li>
+          </ul></div>
+        <div class="need rv"><h3>Harsh and remote ocean environment</h3><p>Ships and offshore structures operate under harsh environmental and operational conditions, often in remote areas.</p>
+          <ul>
+            <li><b>Harsh conditions:</b> waves, wind, and currents load the structure throughout its service life.</li>
+            <li><b>Remote locations:</b> distance from shore and limited access make inspection, monitoring, and repair difficult.</li>
+          </ul></div>
       </div>
     </div>
   </div>
@@ -620,16 +628,15 @@
       </div>
     </div>
   </div>
-  <div class="fw-stage" id="fw-pin">
-    <div class="fw-rail" aria-hidden="true"><i id="fw-prog"></i></div>
-    <div class="fw-track" id="fw-track">
-        <article class="fw-card"><span class="ghost">1</span><span class="mono">Module 01</span><h3>Real-Time Monitoring &amp; Digitisation</h3><p>In-service measurement and digitisation of structural health parameters using portable and fixed sensors.</p></article>
-        <article class="fw-card"><span class="ghost">2</span><span class="mono">Module 02</span><h3>Secure Data Transmission</h3><p>Reliable transfer of field data to land-based analytics centres, including via satellite link from remote locations.</p></article>
-        <article class="fw-card"><span class="ghost">3</span><span class="mono">Module 03</span><h3>Digital-Twin Analytics</h3><p>Advanced structural simulation and data analytics using a digital twin of the physical asset.</p></article>
-        <article class="fw-card"><span class="ghost">4</span><span class="mono">Module 04</span><h3>AI-Driven Diagnostics</h3><p>Machine learning and AI-driven assessment of structural condition, with automated recommendations for remedial action.</p></article>
-        <article class="fw-card"><span class="ghost">5</span><span class="mono">Module 05</span><h3>Predictive Health Analysis</h3><p>Forecasting future condition to plan inspection and maintenance optimally over the remaining service life.</p></article>
-      </div>
-    </div>
+  <div class="wrap">
+    <ol class="fw-steps rv">
+      <li class="fw-step"><span class="num" aria-hidden="true">1</span><h3>Real-Time Monitoring &amp; Digitisation</h3><p>In-service measurement and digitisation of structural health parameters using portable and fixed sensors.</p></li>
+      <li class="fw-step"><span class="num" aria-hidden="true">2</span><h3>Secure Data Transmission</h3><p>Reliable transfer of field data to land-based analytics centres, including via satellite link from remote locations.</p></li>
+      <li class="fw-step"><span class="num" aria-hidden="true">3</span><h3>Digital-Twin Analytics</h3><p>Advanced structural simulation and data analytics using a digital twin of the physical asset.</p></li>
+      <li class="fw-step"><span class="num" aria-hidden="true">4</span><h3>AI-Driven Diagnostics</h3><p>Machine learning and AI-driven assessment of structural condition, with automated recommendations for remedial action.</p></li>
+      <li class="fw-step"><span class="num" aria-hidden="true">5</span><h3>Predictive Health Analysis</h3><p>Forecasting future condition to plan inspection and maintenance optimally over the remaining service life.</p></li>
+    </ol>
+  </div>
   <div class="wrap fw-video">
     <span class="s-no" style="display:block; margin-bottom:16px;">Watch / The DHE framework explained</span>
     <div class="video-shell rv">
@@ -1081,28 +1088,6 @@
     gsap.from(lead.querySelectorAll('.w > span'),{yPercent:110,duration:.7,stagger:.02,ease:'power3.out',
       scrollTrigger:{trigger:lead,start:'top 84%'}});
   })();
-
-  /* ---------- FRAMEWORK HORIZONTAL ---------- */
-  ScrollTrigger.matchMedia({
-    '(min-width: 961px)':function(){
-      var track=document.getElementById('fw-track');
-      var stage=document.getElementById('fw-pin');
-      function dist(){ return Math.max(0, track.scrollWidth - window.innerWidth + 96); }
-      gsap.to(track,{x:function(){return -dist();},ease:'none',
-        scrollTrigger:{trigger:stage,start:'top top',end:function(){return '+='+dist();},
-          pin:true,scrub:.6,invalidateOnRefresh:true,anticipatePin:1}});
-      gsap.to('#fw-prog',{scaleX:1,ease:'none',
-        scrollTrigger:{trigger:stage,start:'top top',end:function(){return '+='+dist();},scrub:.6}});
-      gsap.from('.fw-card',{opacity:0,y:30,stagger:.06,duration:.6,ease:'power3.out',
-        scrollTrigger:{trigger:'#framework',start:'top 60%'}});
-    },
-    '(max-width: 960px)':function(){
-      gsap.utils.toArray('.fw-card').forEach(function(c){
-        gsap.from(c,{opacity:0,y:34,duration:.7,ease:'power3.out',
-          scrollTrigger:{trigger:c,start:'top 88%'}});
-      });
-    }
-  });
 
   /* ---------- TIMELINE ---------- */
   gsap.to('#tl-prog',{scaleY:1,ease:'none',
